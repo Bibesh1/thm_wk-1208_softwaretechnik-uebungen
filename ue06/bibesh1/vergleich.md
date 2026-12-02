@@ -32,7 +32,7 @@
 - Fehler in meiner Zeichnung: Von „Zeitfenster auswählen“ geht kein Pfeil weg. Es ist eine Sackgasse. Außerdem kommt die Prüfung „vergeben / frei“ in meiner Zeichnung direkt nach „Freie Zeitfenster anzeigen“. Im Text prüft der Terminplaner erst, nachdem die Studentin ein Zeitfenster gewählt und ihr Anliegen eingetragen hat. Vom Merge nach der Anmeldung gehen bei mir außerdem zwei Pfeile weg.
 - Was beim Agenten anders ist: Bei ihm ist die Reihenfolge richtig: anzeigen, auswählen, Anliegen eintragen, prüfen, dann buchen. Er hat die Schleife mit einer Wiederholung gezeichnet („repeat“), damit „Freie Zeitfenster anzeigen“ nur einmal im Diagramm steht.
 
-**Die Änderung um die Warteliste:** …
+**Die Änderung um die Warteliste:** Der Agent hat nur ergänzt, was ich verlangt habe. Im `git diff` sind es 11 neue Zeilen, und es gibt keine gelöschten oder geänderten Zeilen. Die neue Entscheidung „kein Zeitfenster mehr frei?“ steht direkt nach „Freie Zeitfenster anzeigen“ in der Wiederholung. Der Terminplaner bietet die Warteliste an, die Studentin entscheidet („Warteliste annehmen?“), und bei „ja“ setzt der Terminplaner sie auf die Warteliste. Danach endet der Ablauf im Endknoten. Die Bahnen sind richtig: anbieten und eintragen beim Terminplaner, die Frage bei der Studentin. Eine Annahme vom Agenten: Wenn die Studentin die Warteliste ablehnt, endet der Ablauf auch. Das habe ich nicht verlangt, und der Text sagt es nicht. Das ist also keine Vorgabe aus dem Text, sondern eine Entscheidung vom Agenten.
 
 <!-- Schritt 7: Hat der Agent nur ergänzt, was verlangt war? Ist die neue
      Verzweigung richtig eingefügt? -->
