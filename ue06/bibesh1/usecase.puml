@@ -1,0 +1,50 @@
+@startuml usecase-terminplaner
+' Use-Case-Diagramm des Terminplaners, modelliert nach Beschreibung 1
+' aus ue06/fall.md (Aufgabe 1).
+
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor "Studierende" as Studierende
+actor "Lehrende" as Lehrende
+actor "Sekretariat" as Sekretariat
+actor "Anmeldedienst des\nRechenzentrums" as Anmeldedienst
+
+rectangle "Terminplaner" {
+  usecase "Sprechstunde anlegen" as UC_Anlegen
+  usecase "Zeitfenster buchen" as UC_Buchen
+  usecase "Buchung stornieren" as UC_Stornieren
+  usecase "Auf die Warteliste\nsetzen lassen" as UC_Warteliste
+  usecase "Sprechstunde absagen" as UC_Absagen
+  usecase "Buchung als iCal-Datei\nherunterladen" as UC_iCal
+  usecase "Anmelden" as UC_Anmelden
+  usecase "Benachrichtigen" as UC_Benachrichtigen
+}
+
+' Primäre Akteure
+Studierende --> UC_Buchen
+Studierende --> UC_Stornieren
+Studierende --> UC_iCal
+Studierende --> UC_Warteliste
+Lehrende --> UC_Anlegen
+Lehrende --> UC_Absagen
+Sekretariat --> UC_Anlegen
+
+' Anmeldung ist für alle schreibenden Use Cases Voraussetzung
+UC_Buchen ..> UC_Anmelden : <<include>>
+UC_Stornieren ..> UC_Anmelden : <<include>>
+UC_Anlegen ..> UC_Anmelden : <<include>>
+UC_Absagen ..> UC_Anmelden : <<include>>
+
+' Warteliste nur, wenn die Sprechstunde ausgebucht ist
+UC_Warteliste ..> UC_Buchen : <<extend>>\n[Erweiterungspunkt: Sprechstunde ausgebucht]
+
+' Benachrichtigungen: Absage an alle Gebuchten, Stornierung an die Lehrperson
+UC_Absagen ..> UC_Benachrichtigen : <<include>>
+UC_Stornieren ..> UC_Benachrichtigen : <<include>>
+
+' Der Anmeldedienst prüft, ob die Anmeldung gilt
+UC_Anmelden --> Anmeldedienst
+
+@enduml
