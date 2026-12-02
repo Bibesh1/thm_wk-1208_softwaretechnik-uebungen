@@ -1,15 +1,6 @@
 # Von Hand und mit dem Agenten — Terminplaner für die THM
 
-<!-- Aufgaben 1 bis 4 des Übungsblatts und „Vor der nächsten Vorlesung“.
-     Ersetzen Sie jedes „…“ durch Ihre Angabe und fügen Sie so viele
-     Zeilen hinzu, wie Sie benötigen. Löschen Sie die Kommentare, sobald
-     Sie fertig sind. -->
-
 ## Aufgabe 1 — Use-Case-Diagramm
-
-<!-- Schritt 5: Was hat der Agent anders gemacht als Sie? Achten Sie auf
-     Erfundenes und Fehlendes, Use-Case oder Schritt, «include» und
-     «extend», den Anmeldedienst. -->
 
 - Erfundenes und Fehlendes: Der Agent hat einen Use-Case mehr als ich: „Benachrichtigen“. Er hat ihn nicht erfunden. Im Text steht, dass der Terminplaner beim Absagen alle Gebuchten benachrichtigt und beim Stornieren die Lehrperson. Ich habe das in meiner Zeichnung vergessen. Die vier Akteure und die anderen Use-Cases sind gleich. Nur die Namen sind ein bisschen anders, zum Beispiel „Mit Hochschulkonto anmelden“ und „Anmelden“.
 - Use-Case oder Schritt: Sechs Ovale sind echte Use-Cases: anlegen, buchen, stornieren, Warteliste, absagen und iCal herunterladen. „Anmelden“ ist nur ein Schritt. Niemand benutzt den Terminplaner nur, um sich anzumelden. Man meldet sich vorher an, wenn man bucht, storniert, anlegt oder absagt. Der Agent hat „Anmelden“ trotzdem als Use-Case mit «include» gezeichnet. Das ist nicht falsch, aber das Diagramm wird dadurch voller. „Benachrichtigen“ ist kein eigenes Ziel von einem Akteur. Zwei Use-Cases brauchen es aber, deshalb darf es ein eigenes Oval sein.
@@ -18,12 +9,7 @@
 
 **Meine Korrektur in `usecase.puml`:** Ich habe den Erweiterungspunkt an den «extend»-Pfeil geschrieben. Die Zeile heißt jetzt `UC_Warteliste ..> UC_Buchen : <<extend>>\n[Erweiterungspunkt: Sprechstunde ausgebucht]`. Warum: Die Warteliste kommt nur vor, wenn die Sprechstunde ausgebucht ist. Diese Bedingung muss man im Bild sehen und nicht nur im Kommentar. Ich habe es selbst im Text geändert und nicht mit dem Agenten.
 
-<!-- Schritt 6: was Sie selbst im Text geändert haben und warum. -->
-
 ## Aufgabe 2 — Aktivitätsdiagramm
-
-<!-- Schritt 4: Was stimmte am Diagramm des Agenten nicht, und was haben
-     Sie verbessert? -->
 
 - Bahnen und Start/Ende: Beide Diagramme haben die zwei Bahnen „Studentin“ und „Terminplaner“, und alle Aktionen stehen in der gleichen Bahn. Beide haben einen Startknoten und einen Endknoten.
 - Verzweigung und Rückweg: Bei „bereits angemeldet?“ kommen „ja“ und „nein“ in beiden Diagrammen wieder zusammen. Der Rückweg bei „vergeben“ führt in beiden Diagrammen zu „Freie Zeitfenster anzeigen“. Das passt zum Text.
@@ -34,13 +20,7 @@
 
 **Die Änderung um die Warteliste:** Der Agent hat nur ergänzt, was ich verlangt habe. Im `git diff` sind es 11 neue Zeilen, und es gibt keine gelöschten oder geänderten Zeilen. Die neue Entscheidung „kein Zeitfenster mehr frei?“ steht direkt nach „Freie Zeitfenster anzeigen“ in der Wiederholung. Der Terminplaner bietet die Warteliste an, die Studentin entscheidet („Warteliste annehmen?“), und bei „ja“ setzt der Terminplaner sie auf die Warteliste. Danach endet der Ablauf im Endknoten. Die Bahnen sind richtig: anbieten und eintragen beim Terminplaner, die Frage bei der Studentin. Eine Annahme vom Agenten: Wenn die Studentin die Warteliste ablehnt, endet der Ablauf auch. Das habe ich nicht verlangt, und der Text sagt es nicht. Das ist also keine Vorgabe aus dem Text, sondern eine Entscheidung vom Agenten.
 
-<!-- Schritt 7: Hat der Agent nur ergänzt, was verlangt war? Ist die neue
-     Verzweigung richtig eingefügt? -->
-
 ## Aufgabe 3 — Klassendiagramm
-
-<!-- Schritte 4 und 7: Zahl der Verstöße je Art, ohne und mit Ihren
-     Regeln. -->
 
 | Verstoß | ohne Regeln | mit Regeln |
 |---|---|---|
@@ -54,9 +34,6 @@
 
 ### Meine Regeln für Datenmodelle
 
-<!-- Schritt 5: knapp und eindeutig, als Liste. Der Agent liest diesen
-     Abschnitt in Schritt 6. -->
-
 - Schreibe jedes Attribut als `Name : Typ` mit einem Typ aus dem Fachgebiet (z. B. `Uhrzeit`, `Datum`, `Kennung`) und verwende keine technischen Datentypen wie `String`, `Date`, `Time` oder `DateTime`.
 - Füge keine künstlichen Schlüssel oder ID-Attribute wie `id` hinzu.
 - Zeichne nur Klassen, Attribute und Relationen, die ausdrücklich im Text stehen, und füge keine Operationen (Methoden), `<<abstract>>`-Markierungen oder Sichtbarkeitszeichen wie `-` hinzu.
@@ -65,9 +42,6 @@
 - Fasse gemeinsame Attribute von Unterklassen (wie `Kennung` und `Name` bei Lehrperson und Studierende) in einer Oberklasse (wie `Person`) zusammen und verbinde beide mit einem Vererbungspfeil zur Oberklasse.
 
 ## Aufgabe 4 — Zustandsdiagramm
-
-<!-- Schritt 5: jede Abweichung, welche der Agent gemeldet hat, mit Ihrem
-     Urteil (berechtigt / nicht berechtigt) und einem Satz Begründung. -->
 
 | Abweichung laut Agent | Urteil | Begründung |
 |---|---|---|
