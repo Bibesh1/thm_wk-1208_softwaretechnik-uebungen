@@ -71,7 +71,20 @@
 
 | Abweichung laut Agent | Urteil | Begründung |
 |---|---|---|
-| … | … | … |
+| 1. „blockiert“ statt „gesperrt“ | berechtigt | Der Text sagt „sperren“ und „gesperrt“. Das Diagramm soll die Wörter aus dem Text benutzen. |
+| 2. „stattgefunden“ statt „wahrgenommen“ | berechtigt | Im Text steht ausdrücklich „wahrgenommen“. |
+| 3. Absage nur aus „gebucht“ | berechtigt | Der Text erlaubt die Absage aus frei, gebucht und gesperrt. Besser ist ein Pfeil vom Kasten „angeboten“ nach „abgesagt“. |
+| 4. „gebucht“ zu „verfallen“ | berechtigt | Ein gebuchtes Zeitfenster wird bei Beginn „wahrgenommen“. Nur freie und gesperrte Zeitfenster verfallen. |
+| 5. Pfeil „frei“ zu „verfallen“ fehlt | berechtigt | Im Text steht „ein freies oder gesperrtes verfällt“. Bei mir fehlte der Pfeil von „frei“. |
+| 6. „frei“ zu Endknoten | berechtigt | „frei“ ist kein Endzustand. Nur abgesagte, wahrgenommene und verfallene Zeitfenster ändern sich nicht mehr. |
+| 7. „blockiert“ zu Endknoten | berechtigt | Ein gesperrtes Zeitfenster verfällt bei Beginn. Es geht nicht direkt zum Endknoten. |
+| 8. Endzustände ungleich behandelt | berechtigt | Der Text behandelt abgesagt, wahrgenommen und verfallen gleich. Alle drei müssen zum Endknoten führen. |
+| 9. Zwei Pfeile „Beginn erreicht“ von „gebucht“ | berechtigt | Zwei Pfeile mit gleichem Ereignis und ohne Bedingung sind nicht eindeutig. Das Problem ist weg, wenn Punkt 4 korrigiert ist. |
+| 10. Pfeile ohne Beschriftung zum Endknoten | berechtigt | Ein Pfeil ohne Ereignis würde sofort in den Endzustand führen. Das Problem ist weg, wenn Punkt 6 und 7 korrigiert sind. |
+| 11. Bedingung „[bis 2h vor Beginn]“ ist Prosa | nicht berechtigt | Das Aufgabenblatt verlangt Bedingungen in eckigen Klammern. Das Beispiel hat selbst „[Schlüssel passt]“. |
+| 12. „Beginn erreicht“ ist kein Ereignis | nicht berechtigt | Im Beispiel vom Aufgabenblatt stehen Ereignisse in Worten, zum Beispiel „Schloss bricht“. |
+
+**Was ich in `zustand.md` selbst geändert habe:** „blockiert“ heißt jetzt „gesperrt“ und „stattgefunden“ heißt „wahrgenommen“. Die Absage geht jetzt vom Kasten „angeboten“ nach „abgesagt“. Der Pfeil „gebucht“ zu „verfallen“ ist weg, und der Pfeil „frei“ zu „verfallen“ ist neu. Die Pfeile „frei“ zu Endknoten und „blockiert“ zu Endknoten sind weg, dafür führen abgesagt, wahrgenommen und verfallen zum Endknoten. Die Zeichnung und das Foto habe ich nicht verändert. Alle Punkte, die ich geändert habe, waren berechtigt. Die zwei Punkte zur Schreibweise (11 und 12) habe ich nicht geändert.
 
 ## Ein System, vier Sichten
 
