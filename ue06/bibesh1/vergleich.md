@@ -25,7 +25,12 @@
 <!-- Schritt 4: Was stimmte am Diagramm des Agenten nicht, und was haben
      Sie verbessert? -->
 
-- …
+- Bahnen und Start/Ende: Beide Diagramme haben die zwei Bahnen „Studentin“ und „Terminplaner“, und alle Aktionen stehen in der gleichen Bahn. Beide haben einen Startknoten und einen Endknoten.
+- Verzweigung und Rückweg: Bei „bereits angemeldet?“ kommen „ja“ und „nein“ in beiden Diagrammen wieder zusammen. Der Rückweg bei „vergeben“ führt in beiden Diagrammen zu „Freie Zeitfenster anzeigen“. Das passt zum Text.
+- Gabelung und Vereinigung: Beide Diagramme haben die drei Aktionen nach „Buchung eintragen“ mit Gabelung und Vereinigung. Der Agent hat dicke Balken gezeichnet, ich dünne Linien.
+- Fehlende Aktionen bei mir: In meiner Zeichnung fehlt „Anliegen eintragen“. Auch die Aktion „Prüfen, ob das Zeitfenster noch frei ist“ fehlt. Ich habe nur die Entscheidung gezeichnet.
+- Fehler in meiner Zeichnung: Von „Zeitfenster auswählen“ geht kein Pfeil weg. Es ist eine Sackgasse. Außerdem kommt die Prüfung „vergeben / frei“ in meiner Zeichnung direkt nach „Freie Zeitfenster anzeigen“. Im Text prüft der Terminplaner erst, nachdem die Studentin ein Zeitfenster gewählt und ihr Anliegen eingetragen hat. Vom Merge nach der Anmeldung gehen bei mir außerdem zwei Pfeile weg.
+- Was beim Agenten anders ist: Bei ihm ist die Reihenfolge richtig: anzeigen, auswählen, Anliegen eintragen, prüfen, dann buchen. Er hat die Schleife mit einer Wiederholung gezeichnet („repeat“), damit „Freie Zeitfenster anzeigen“ nur einmal im Diagramm steht.
 
 **Die Änderung um die Warteliste:** …
 

@@ -1,0 +1,35 @@
+@startuml aktivitaet-terminplaner
+' Aktivitätsdiagramm „Ein Zeitfenster buchen“, modelliert nach
+' Beschreibung 2 aus ue06/fall.md (Aufgabe 2).
+
+skinparam shadowing false
+
+|Studentin|
+start
+:Sprechstunde auswählen;
+if (bereits angemeldet?) then (nein)
+  :Mit dem Hochschulkonto anmelden;
+else (ja)
+endif
+
+|Terminplaner|
+repeat
+  :Freie Zeitfenster der Sprechstunde anzeigen;
+  |Studentin|
+  :Freies Zeitfenster auswählen;
+  :Anliegen eintragen;
+  |Terminplaner|
+  :Prüfen, ob das Zeitfenster noch frei ist;
+repeat while (Zeitfenster inzwischen vergeben?) is (ja) not (nein)
+
+:Buchung eintragen;
+fork
+  :Bestätigung mit iCal-Datei an die Studentin senden;
+fork again
+  :Lehrperson benachrichtigen;
+fork again
+  :Zeitfenster als gebucht vermerken;
+end fork
+stop
+
+@enduml
