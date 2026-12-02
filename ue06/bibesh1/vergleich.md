@@ -88,21 +88,43 @@
 
 ## Ein System, vier Sichten
 
-<!-- Vor der nächsten Vorlesung. -->
-
 ### Was kommt mehrfach vor?
 
 | Element | Use-Case | Aktivität | Klassen | Zustand |
 |---|---|---|---|---|
-| … | … | … | … | … |
-
-<!-- Je Zelle: unter welchem Namen und in welcher Form das Element dort
-     vorkommt (Akteur, Use-Case, Aktion, Klasse, Zustand …), oder „—“. -->
+| Sprechstunde | Use-Case „Sprechstunde anlegen“ und „Sprechstunde absagen“ | Aktion „Sprechstunde auswählen“ | Klasse `Sprechstunde` | Ereignis „Sprechstunde absagen“ |
+| Zeitfenster | Use-Case „Zeitfenster buchen“ | Aktion „Freies Zeitfenster auswählen“ | Klasse `Zeitfenster` | – (nur die Zustände frei, gebucht, gesperrt) |
+| Buchen / Buchung | Use-Case „Zeitfenster buchen“ | Aktion „Buchung eintragen“ | Klasse `Buchung` | Ereignis „buchen“ |
+| Stornieren | Use-Case „Buchung stornieren“ | – | – | Ereignis „stornieren [bis 2h vor Beginn]“ |
+| Absagen | Use-Case „Sprechstunde absagen“ | – | – | Ereignis „Sprechstunde absagen“, Zustand „abgesagt“ |
+| Warteliste | Use-Case „Auf die Warteliste setzen lassen“ | Aktion „Warteliste anbieten“ | – | – |
+| Studierende / Studentin | Akteur „Studierende“ | Akteur (Bahn) „Studentin“ | Klasse `Studierende` | – |
+| Lehrende / Lehrperson | Akteur „Lehrende“ | Aktion „Lehrperson benachrichtigen“ | Klasse `Lehrperson` | – |
+| Benachrichtigung | Use-Case „Benachrichtigen“ | Aktion „Lehrperson benachrichtigen“ | – | – |
+| Anmelden | Use-Case „Anmelden“ | Aktion „Mit dem Hochschulkonto anmelden“ | – | – |
+| Sekretariat | Akteur „Sekretariat“ | – | Klasse `Sekretariat` | – |
+| iCal-Datei | Use-Case „Buchung als iCal-Datei herunterladen“ | Aktion „Bestätigung mit iCal-Datei senden“ | – | – |
 
 ### Wo passt es nicht zusammen?
 
-- …
+- Dieselbe Person hat zwei Namen. `usecase.puml` Zeile 10 sagt „Lehrende“, `klassen-regeln.md` Zeile 16 sagt „Lehrperson“. Bei den Studierenden ist es genauso: `usecase.puml` Zeile 9 „Studierende“, `aktivitaet.puml` Zeile 7 „Studentin“, `klassen-regeln.md` Zeile 20 „Studierende“.
+- „Absagen“ fehlt in der Aktivität. `usecase.puml` Zeile 19 und `zustand.md` Zeile 13 haben „Sprechstunde absagen“, `aktivitaet.puml` hat keine Aktion dafür. Das liegt daran, dass die Aktivität nur das Buchen zeigt (Beschreibung 2).
+- „Stornieren“ fehlt auch in der Aktivität. `usecase.puml` Zeile 17 und `zustand.md` Zeile 8 kennen es, `aktivitaet.puml` nicht. Das liegt daran, dass die Aktivität nur das Buchen zeigt (Beschreibung 2).
+- „Sperren“ und „Freigeben“ stehen nur im Zustand. `zustand.md` Zeilen 9 und 10 zeigen die zwei Ereignisse. In `usecase.puml` gibt es keinen Use-Case dafür, in `aktivitaet.puml` keine Aktion.
+- Die Warteliste hat keine Klasse. `usecase.puml` Zeile 18 und `aktivitaet.puml` Zeilen 19 und 23 benutzen sie. In `klassen-regeln.md` fehlt eine Klasse `Warteliste`. Der Text in Beschreibung 3 nennt sie auch nicht.
+- Die Bedingung für die Warteliste heißt an zwei Stellen anders. `usecase.puml` Zeile 41 sagt „Sprechstunde ausgebucht“, `aktivitaet.puml` Zeile 18 sagt „kein Zeitfenster mehr frei?“.
+- iCal ist zweimal anders gemeint. In `usecase.puml` Zeile 20 lädt die Studentin die Datei herunter. In `aktivitaet.puml` Zeile 38 schickt der Terminplaner die Datei mit der Bestätigung. Der Text (`fall.md` Zeilen 22 und 23) sagt „lässt sich … herunterladen“.
+- Der Zustand „angeboten“ steht nur in `zustand.md` Zeile 3. In den anderen Diagrammen gibt es ihn nicht. `fall.md` Zeile 54 sagt: „Ein Zeitfenster ist nach dem Anlegen frei.“
+- Das Zustandsdiagramm nennt das Element nicht. In `zustand.md` Zeilen 3 bis 21 steht weder „Zeitfenster“ noch „Termin“. Man sieht nur Zustände und Ereignisse.
+- Die Benachrichtigung passt nicht zusammen. `usecase.puml` Zeilen 44 und 45 hängen sie an Absagen und Stornieren. `aktivitaet.puml` Zeile 40 hat nur „Lehrperson benachrichtigen“ beim Buchen. Beim Stornieren fehlt sie, obwohl `fall.md` Zeilen 17 und 19 sie verlangen. Das liegt daran, dass die Aktivität nur das Buchen zeigt (Beschreibung 2).
 
 ### Aus „Zeitfenster“ wird „Termin“
 
-**Stellen:** … in … Dateien
+**Stellen:** 16 in 3 Dateien
+
+- `usecase.puml`: 1 Stelle, Zeile 16.
+- `aktivitaet.puml`: 7 Stellen, Zeilen 2, 17, 18, 30, 33, 34 und 42.
+- `klassen-regeln.md`: 8 Stellen, Zeilen 36, 47, 48, 66, 67, 69, 70 und 78.
+- `zustand.md`: 0 Stellen. Das Wort steht dort nicht, obwohl die Zustände zum Zeitfenster gehören.
+- Die Handzeichnungen (`hand-*.jpg`) zählen nicht mit. Man müsste sie neu zeichnen.
+- „Terminplaner“ bleibt. Das ist der Name des Systems.
