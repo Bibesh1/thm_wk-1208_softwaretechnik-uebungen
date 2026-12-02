@@ -44,20 +44,25 @@
 
 | Verstoß | ohne Regeln | mit Regeln |
 |---|---|---|
-| künstliche Schlüssel | … | … |
-| technische statt fachlicher Datentypen | … | … |
-| Erfundenes (Attribute, Klassen, Operationen) | … | … |
-| fehlende oder abweichende Multiplizitäten | … | … |
-| Assoziation statt Komposition | … | … |
+| künstliche Schlüssel | 0 | 0 |
+| technische statt fachlicher Datentypen | 12 (alle Attribute haben String, Date, Time oder DateTime) | 0 (alle 12 Attribute haben einen Fachtyp, zum Beispiel Kennung, Uhrzeit, Raum) |
+| Erfundenes (Attribute, Klassen, Operationen) | 0 (nur `<<abstract>>` und `-` für privat stehen nicht im Text, das sind aber keine Attribute, Klassen oder Operationen) | 0 (`<<abstract>>` und `-` sind auch weg) |
+| fehlende oder abweichende Multiplizitäten | 1 (Sekretariat zu Lehrperson: der Agent schreibt 1, es muss 0..1 sein) | 0 (Sekretariat zu Lehrperson ist jetzt 0..1 zu 0..*) |
+| Assoziation statt Komposition | 0 (Sprechstunde zu Zeitfenster ist richtig als Komposition gezeichnet) | 0 (die Komposition ist geblieben) |
 
-**Was die Regeln behoben haben und was nicht:** …
+**Was die Regeln behoben haben und was nicht:** Die Regeln haben alle Verstöße behoben: Die 12 technischen Typen sind jetzt Fachtypen, die falsche Multiplizität bei Sekretariat und Lehrperson ist 0..1, und `<<abstract>>` und die Sichtbarkeitszeichen sind weg. Die Regel für die Multiplizitäten war am wichtigsten, denn der Agent hat sie wirklich befolgt. Nicht behoben (und nicht nötig) war der Punkt bei Buchung und Studierende: Der Text sagt nur, dass eine Buchung genau eine Studentin nennt, und `0..*` auf der anderen Seite ist eine Annahme vom Agenten. Meine Zeichnung hat dieselben Zahlen, deshalb zähle ich es nicht als Fehler. Der Agent hat alle Regeln befolgt, und keine Regel war unklar. Ich habe bei Regel 4 nicht geschrieben, an welches Ende die Zahl gehört. Das hat diesmal gereicht, aber die Regel könnte genauer sein.
 
 ### Meine Regeln für Datenmodelle
 
 <!-- Schritt 5: knapp und eindeutig, als Liste. Der Agent liest diesen
      Abschnitt in Schritt 6. -->
 
-- …
+- Schreibe jedes Attribut als `Name : Typ` mit einem Typ aus dem Fachgebiet (z. B. `Uhrzeit`, `Datum`, `Kennung`) und verwende keine technischen Datentypen wie `String`, `Date`, `Time` oder `DateTime`.
+- Füge keine künstlichen Schlüssel oder ID-Attribute wie `id` hinzu.
+- Zeichne nur Klassen, Attribute und Relationen, die ausdrücklich im Text stehen, und füge keine Operationen (Methoden), `<<abstract>>`-Markierungen oder Sichtbarkeitszeichen wie `-` hinzu.
+- Schreibe an beide Enden jeder Beziehung die genaue Multiplizität aus dem Text: `0..1` für „höchstens ein/e“, `1` für „genau ein/e“, `1..*` für „mindestens ein/e“ und `0..*` für „mehrere“ oder „beliebig viele“.
+- Zeichne eine Komposition mit ausgefüllter Raute auf der Seite des Ganzen, wenn im Text steht, dass die Teile nur zum Ganzen gehören und mit ihm gelöscht werden (wie bei Sprechstunde und Zeitfenster).
+- Fasse gemeinsame Attribute von Unterklassen (wie `Kennung` und `Name` bei Lehrperson und Studierende) in einer Oberklasse (wie `Person`) zusammen und verbinde beide mit einem Vererbungspfeil zur Oberklasse.
 
 ## Aufgabe 4 — Zustandsdiagramm
 
